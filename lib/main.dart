@@ -1,16 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:tests/models/user.dart';
-import 'package:tests/test_hive_ui.dart';
+import 'package:tests/pages/product_page.dart';
 
-void main() async {
-  await Hive.initFlutter();
-  
-  // Регистрируем адаптер ПЕРЕД тем как открывать бокс
-  Hive.registerAdapter(UserAdapter()); 
-  
-  await Hive.openBox<User>('userBox');
+void main() {
+
   runApp(
-    MaterialApp(debugShowCheckedModeBanner: false, home: const TestHiveUi()),
+    MaterialApp(debugShowCheckedModeBanner: false, home: const AllProductsScreen()),
   );
 }
