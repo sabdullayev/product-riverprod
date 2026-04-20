@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:hive_flutter/hive_flutter.dart';
-import 'package:tests/pages/product_page.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tests/product/screens/product_screen.dart';
 
 void main() {
-
   runApp(
-    MaterialApp(debugShowCheckedModeBanner: false, home: const AllProductsScreen()),
+    const ProviderScope(
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: ProductScreen(),
+      ),
+    ),
   );
 }
